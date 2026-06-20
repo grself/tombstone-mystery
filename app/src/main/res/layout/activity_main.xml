@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background"
+    android:fitsSystemWindows="true">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/toolbar_bg"
+        android:elevation="4dp"
+        android:titleTextColor="@color/toolbar_text" />
+
+    <!-- Story text area -->
+    <ScrollView
+        android:id="@+id/storyScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="16dp"
+        android:scrollbars="vertical">
+
+        <TextView
+            android:id="@+id/storyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/story_text"
+            android:textSize="16sp"
+            android:lineSpacingMultiplier="1.5"
+            android:fontFamily="serif" />
+    </ScrollView>
+
+    <!-- Loading indicator -->
+    <ProgressBar
+        android:id="@+id/loadingBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/loading_color"
+        android:visibility="gone" />
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <!-- Choice buttons -->
+    <LinearLayout
+        android:id="@+id/choicesLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+
+        <Button
+            android:id="@+id/choice1"
+            style="@style/ChoiceButton"
+            android:visibility="gone"
+            android:text="" />
+
+        <Button
+            android:id="@+id/choice2"
+            style="@style/ChoiceButton"
+            android:visibility="gone"
+            android:text="" />
+
+        <Button
+            android:id="@+id/choice3"
+            style="@style/ChoiceButton"
+            android:visibility="gone"
+            android:text="" />
+
+        <Button
+            android:id="@+id/choice4"
+            style="@style/ChoiceButton"
+            android:visibility="gone"
+            android:text="" />
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <!-- Free text input row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/input_bg"
+        android:padding="8dp">
+
+        <EditText
+            android:id="@+id/freeTextInput"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_free_text"
+            android:textColor="@color/input_text"
+            android:textColorHint="@color/input_hint"
+            android:background="@null"
+            android:inputType="text"
+            android:imeOptions="actionSend"
+            android:textSize="15sp"
+            android:fontFamily="serif"
+            android:maxLines="2" />
+
+        <Button
+            android:id="@+id/sendButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/send"
+            android:background="@color/send_bg"
+            android:textColor="@color/send_text"
+            android:textAllCaps="false"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

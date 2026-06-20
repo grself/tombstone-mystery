@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#1C1208</color>
+    <color name="toolbar_bg">#2D1A00</color>
+    <color name="toolbar_text">#C8A855</color>
+    <color name="story_text">#E8D5A3</color>
+    <color name="journal_text">#A89060</color>
+    <color name="choice_bg">#3D2400</color>
+    <color name="choice_text">#C8A855</color>
+    <color name="input_bg">#251500</color>
+    <color name="input_text">#E8D5A3</color>
+    <color name="input_hint">#7A6040</color>
+    <color name="send_bg">#5C3800</color>
+    <color name="send_text">#C8A855</color>
+    <color name="divider">#3D2400</color>
+    <color name="loading_color">#C8A855</color>
+</resources>

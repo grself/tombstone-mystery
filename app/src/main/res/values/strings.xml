@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tombstone Mystery</string>
+    <string name="action_new_game">New Game</string>
+    <string name="hint_free_text">Or type your own action…</string>
+    <string name="send">Send</string>
+    <string name="new_game_title">New Game</string>
+    <string name="new_game_message">Abandon the current mystery and start fresh?</string>
+    <string name="new_game_confirm">Start New</string>
+    <string name="cancel">Cancel</string>
+    <string name="starting">Starting your adventure…</string>
+    <string name="error_prefix">Error: </string>
+    <string name="action_quit">Quit</string>
+    <string name="quit_title">Save &amp; Quit</string>
+    <string name="quit_message">Save your progress and quit? You can resume later.</string>
+    <string name="quit_confirm">Save &amp; Quit</string>
+    <string name="resume_title">Resume Game</string>
+    <string name="resume_message">You have a saved investigation. Resume where you left off?</string>
+    <string name="resume_confirm">Resume</string>
+    <string name="resuming">Resuming investigation…</string>
+</resources>
