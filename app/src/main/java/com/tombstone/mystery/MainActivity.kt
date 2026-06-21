@@ -32,11 +32,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var apiService: ClaudeApiService
     private val gson = Gson()
     private var isGameOver = false
+    private var currentBackdrop: Backdrop = Backdrop.NEWSPAPER_WAR
 
     companion object {
         private const val PREFS_NAME = "tombstone_save"
         private const val KEY_MESSAGES = "messages"
         private const val KEY_STORY = "story_text"
+        private const val KEY_BACKDROP = "backdrop"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,12 +80,12 @@ class MainActivity : AppCompatActivity() {
                 .setPositiveButton(R.string.resume_confirm) { _, _ -> resumeGame() }
                 .setNegativeButton(R.string.new_game_confirm) { _, _ ->
                     clearSavedGame()
-                    startNewGame()
+                    showBackdropDialog(cancelable = false) { startNewGame(it) }
                 }
                 .setCancelable(false)
                 .show()
         } else {
-            startNewGame()
+            showBackdropDialog(cancelable = false) { startNewGame(it) }
         }
     }
 
@@ -111,6 +113,7 @@ class MainActivity : AppCompatActivity() {
         getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
             .putString(KEY_MESSAGES, gson.toJson(gameState.toList()))
             .putString(KEY_STORY, storyText.text.toString())
+            .putString(KEY_BACKDROP, currentBackdrop.name)
             .apply()
     }
 
@@ -120,8 +123,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun resumeGame() {
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        val messagesJson = prefs.getString(KEY_MESSAGES, null) ?: run { startNewGame(); return }
+        val messagesJson = prefs.getString(KEY_MESSAGES, null) ?: run {
+            showBackdropDialog(cancelable = false) { startNewGame(it) }
+            return
+        }
         val savedStory = prefs.getString(KEY_STORY, "") ?: ""
+        val backdropName = prefs.getString(KEY_BACKDROP, Backdrop.NEWSPAPER_WAR.name) ?: Backdrop.NEWSPAPER_WAR.name
+        currentBackdrop = try { Backdrop.valueOf(backdropName) } catch (e: Exception) { Backdrop.NEWSPAPER_WAR }
 
         val type = object : TypeToken<List<Message>>() {}.type
         val messages: List<Message> = gson.fromJson(messagesJson, type)
@@ -146,16 +154,34 @@ class MainActivity : AppCompatActivity() {
     // ── Game flow ────────────────────────────────────────────────────────────
 
     private fun confirmNewGame() {
-        if (gameState.toList().isEmpty()) { startNewGame(); return }
+        if (gameState.toList().isEmpty()) {
+            showBackdropDialog(cancelable = false) { startNewGame(it) }
+            return
+        }
         AlertDialog.Builder(this)
             .setTitle(R.string.new_game_title)
             .setMessage(R.string.new_game_message)
             .setPositiveButton(R.string.new_game_confirm) { _, _ ->
                 clearSavedGame()
-                startNewGame()
+                showBackdropDialog(cancelable = true) { startNewGame(it) }
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+    }
+
+    private fun showBackdropDialog(cancelable: Boolean, onSelected: (Backdrop) -> Unit) {
+        val backdrops = Backdrop.values()
+        val items = backdrops.map { b -> "${b.displayName}  ·  ${b.era}\n${b.tagline}" }.toTypedArray()
+        var selected = 0
+        val builder = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.backdrop_dialog_title))
+            .setSingleChoiceItems(items, 0) { _, which -> selected = which }
+            .setPositiveButton(getString(R.string.begin_investigation)) { _, _ -> onSelected(backdrops[selected]) }
+            .setCancelable(cancelable)
+        if (cancelable) {
+            builder.setNegativeButton(R.string.cancel, null)
+        }
+        builder.show()
     }
 
     private fun confirmQuit() {
@@ -165,7 +191,7 @@ class MainActivity : AppCompatActivity() {
                 .setMessage("This mystery is solved. Start a new game?")
                 .setPositiveButton(R.string.new_game_confirm) { _, _ ->
                     clearSavedGame()
-                    startNewGame()
+                    showBackdropDialog(cancelable = true) { startNewGame(it) }
                 }
                 .setNegativeButton(R.string.cancel, null)
                 .show()
@@ -186,7 +212,8 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun startNewGame() {
+    private fun startNewGame(backdrop: Backdrop) {
+        currentBackdrop = backdrop
         isGameOver = false
         gameState.reset()
         storyText.text = getString(R.string.starting)
@@ -216,7 +243,7 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 val response = apiService.sendMessage(
-                    systemPrompt = SystemPrompt.build(),
+                    systemPrompt = SystemPrompt.build(currentBackdrop),
                     messages = gameState.toList()
                 )
                 gameState.addAssistantMessage(response.rawContent)

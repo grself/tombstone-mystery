@@ -18,4 +18,6 @@
     <string name="resume_message">You have a saved investigation. Resume where you left off?</string>
     <string name="resume_confirm">Resume</string>
     <string name="resuming">Resuming investigation…</string>
+    <string name="backdrop_dialog_title">Choose a Historical Backdrop</string>
+    <string name="begin_investigation">Begin Investigation</string>
 </resources>
